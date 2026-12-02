@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173f2b">
+<meta name="description" content="Southern Paradise Landscapes business manager">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Southern Paradise Landscapes Manager</title>
+<style>
+:root{--green:#173f2b;--green2:#28583d;--lime:#d9e8c8;--paper:#f5f7f2;--ink:#1c2a20;--muted:#69776c;--line:#e1e8df;--white:#fff;--gold:#d5a84c;--red:#a33b32}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:84px}
+header{background:var(--green);color:white;padding:18px 18px 22px;border-radius:0 0 22px 22px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:13px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-size:23px}
+.brand small{display:block;color:#cfe0d1;font-size:10px;letter-spacing:1.5px;font-weight:700}.brand strong{font-size:15px;letter-spacing:.4px}
+.headerline{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.headerline h1{font-size:25px;margin:0}.headerline p{margin:4px 0 0;color:#d5e4d8;font-size:13px}
+main{max-width:850px;margin:auto;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-4px}
+.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 3px 12px #173f2b08}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{display:block;font-size:23px;margin-top:6px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 11px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.action{border:1px solid var(--line);background:white;border-radius:14px;padding:14px;text-align:left;font-weight:650;color:var(--ink);display:flex;align-items:center;gap:10px;min-height:58px}.action i{font-style:normal;font-size:20px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin:9px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.card h3{font-size:15px;margin:0 0 4px}.card p{margin:3px 0;color:var(--muted);font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#778178;font-size:10px;padding:5px 1px;display:grid;gap:3px;justify-items:center}nav button span{font-size:20px}nav button.active{color:var(--green);font-weight:800}
+button,.btn{cursor:pointer}button.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:11px 14px;font-weight:700}button.secondary{background:var(--lime);color:var(--green);border:0;border-radius:10px;padding:9px 12px;font-weight:700}button.danger{background:#fae9e7;color:var(--red);border:0;border-radius:9px;padding:8px 10px}
+input,select,textarea{width:100%;border:1px solid #d8e1d7;border-radius:10px;padding:12px;font:inherit;background:white;color:var(--ink);margin:5px 0 12px}
+label{font-size:12px;font-weight:700;color:#4e5e51}textarea{min-height:75px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}
+.hidden{display:none!important}.pill{font-size:11px;border-radius:20px;padding:4px 8px;background:#eaf2e6;color:var(--green);font-weight:700}.pill.warn{background:#fff2d8;color:#805a0a}.pill.red{background:#fae9e7;color:var(--red)}
+.empty{padding:25px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd7ca;border-radius:14px;font-size:13px}
+.toolbar{display:flex;gap:8px;align-items:center}.toolbar input{margin:0;flex:1}.toolbar button{white-space:nowrap}
+.money{font-variant-numeric:tabular-nums}.tabscreen{display:none}.tabscreen.active{display:block}
+.notice{background:#fff7e4;border:1px solid #f0dfb4;border-radius:12px;padding:12px;font-size:12px;color:#6b531d;margin:12px 0}
+footer{text-align:center;color:#8a958b;font-size:10px;padding:18px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(4,1fr)}main{padding:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🌴</div><div><strong>SOUTHERN PARADISE</strong><small>LANDSCAPES • BUSINESS MANAGER</small></div></div>
+ <div class="headerline"><div><h1 id="greeting">Welcome back!</h1><p id="todayText">Your business at a glance</p></div><div style="font-size:27px">🌿</div></div>
+</header>
+<main>
+<section id="dashboard" class="tabscreen active">
+ <div class="stats">
+  <div class="stat"><span>Active customers</span><b id="statCustomers">0</b></div>
+  <div class="stat"><span>Jobs scheduled</span><b id="statJobs">0</b></div>
+  <div class="stat"><span>Revenue this month</span><b id="statRevenue">$0</b></div>
+  <div class="stat"><span>Unpaid invoices</span><b id="statUnpaid">$0</b></div>
+ </div>
+ <div class="sectionhead"><h2>Quick actions</h2><span class="muted">Get things done</span></div>
+ <div class="actions">
+  <button class="action" onclick="openForm('customer')"><i>👤</i> Add customer</button>
+  <button class="action" onclick="openForm('job')"><i>📅</i> Schedule job</button>
+  <button class="action" onclick="openForm('invoice')"><i>🧾</i> New invoice</button>
+  <button class="action" onclick="openForm('expense')"><i>💳</i> Add expense</button>
+ </div>
+ <div class="sectionhead"><h2>Upcoming jobs</h2><button class="secondary" onclick="showTab('schedule')">View schedule</button></div>
+ <div id="dashJobs"></div>
+ <div class="sectionhead"><h2>Business snapshot</h2></div>
+ <div class="card row"><div><b>Income this month</b><p>Recorded customer payments</p></div><b class="money" id="dashIncome">$0.00</b></div>
+ <div class="card row"><div><b>Expenses this month</b><p>Recorded business spending</p></div><b class="money" id="dashExpenses">$0.00</b></div>
+ <div class="card row"><div><b>Net cash flow</b><p>Income minus expenses</p></div><b class="money" id="dashProfit">$0.00</b></div>
+</section>
+
+<section id="customers" class="tabscreen">
+ <div class="sectionhead"><h2>Customers</h2><button class="primary" onclick="openForm('customer')">+ Add</button></div>
+ <div class="toolbar"><input id="customerSearch" placeholder="Search name, phone or address" oninput="renderCustomers()"></div>
+ <div id="customerList"></div>
+</section>
+
+<section id="schedule" class="tabscreen">
+ <div class="sectionhead"><h2>Schedule & jobs</h2><button class="primary" onclick="openForm('job')">+ Add job</button></div>
+ <div class="notice">Tip: Add recurring weekly or biweekly visits as separate scheduled jobs for now. Recurring automation can be added in a later version.</div>
+ <div id="jobList"></div>
+</section>
+
+<section id="money" class="tabscreen">
+ <div class="sectionhead"><h2>Money</h2><button class="primary" onclick="openForm('invoice')">+ Invoice</button></div>
+ <div class="actions">
+  <button class="action" onclick="openForm('invoice')"><i>🧾</i> Create invoice</button>
+  <button class="action" onclick="openForm('expense')"><i>➕</i> Record expense</button>
+ </div>
+ <div class="sectionhead"><h2>Invoices</h2></div><div id="invoiceList"></div>
+ <div class="sectionhead"><h2>Expenses</h2><button class="secondary" onclick="openForm('expense')">+ Expense</button></div><div id="expenseList"></div>
+</section>
+
+<section id="settings" class="tabscreen">
+ <div class="sectionhead"><h2>Business settings & backups</h2></div>
+ <div class="card">
+  <h3>Southern Paradise Landscapes</h3>
+  <p>Local-first business records on this device.</p>
+  <div class="notice">Your records are stored in this browser on this device. Clearing browser data or uninstalling/resetting the browser may erase them. Export backups regularly.</div>
+  <button class="primary" onclick="exportBackup()">⬇ Export backup</button>
+  <p style="margin-top:12px">Restore a previous backup:</p>
+  <input type="file" id="restoreFile" accept="application/json,.json" onchange="importBackup(event)">
+ </div>
+ <div class="card">
+  <h3>Team access</h3>
+  <p>Team-ready structure is planned, but this first version stores data locally on one device. To share customer and job information across employee phones, a secure shared database and user accounts will be needed.</p>
+ </div>
+ <div class="card">
+  <h3>Data summary</h3><p id="dataSummary">No records yet.</p>
+  <button class="danger" onclick="clearAll()">Erase all local business data</button>
+ </div>
+ <footer>Southern Paradise Landscapes Manager • Version 1.0</footer>
+</section>
+</main>
+
+<nav>
+ <button class="active" data-tab="dashboard" onclick="showTab('dashboard')"><span>⌂</span>Home</button>
+ <button data-tab="customers" onclick="showTab('customers')"><span>👥</span>Customers</button>
+ <button data-tab="schedule" onclick="showTab('schedule')"><span>🗓</span>Schedule</button>
+ <button data-tab="money" onclick="showTab('money')"><span>💵</span>Money</button>
+ <button data-tab="settings" onclick="showTab('settings')"><span>⚙</span>Settings</button>
+</nav>
+
+<div id="modal" class="hidden" style="position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:flex-end;justify-content:center">
+ <div style="background:#f8faf6;width:100%;max-width:650px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:19px">
+  <div class="row"><h2 id="modalTitle" style="margin:0 0 12px;font-size:20px">Add</h2><button class="secondary" onclick="closeForm()">Close</button></div>
+  <form id="dataForm" onsubmit="saveForm(event)"><div id="formFields"></div><button class="primary" style="width:100%;margin-top:5px" type="submit">Save</button></form>
+ </div>
+</div>
+<script>
+const KEY='spl_manager_v1';
+let db=load();
+function blank(){return {customers:[],jobs:[],invoices:[],expenses:[]}}
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function cash(n){return Number(n||0).toLocaleString('en-US',{style:'currency',currency:'USD'})}
+function dateToday(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmt(d){if(!d)return 'No date';let x=new Date(d+'T12:00:00');return x.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
+function monthMatch(d){return d&&d.slice(0,7)===dateToday().slice(0,7)}
+function showTab(tab){document.querySelectorAll('.tabscreen').forEach(x=>x.classList.remove('active'));document.getElementById(tab).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));renderAll();window.scrollTo(0,0)}
+function openForm(type){
+ const titles={customer:'Add customer',job:'Schedule a job',invoice:'Create invoice',expense:'Record expense'};
+ document.getElementById('modalTitle').textContent=titles[type];let f='';
+ const customerOptions=db.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+ if(type==='customer')f=`<div class="formgrid">
+ <div class="full"><label>Customer name *</label><input name="name" required placeholder="Full name"></div>
+ <div><label>Phone</label><input name="phone" type="tel" placeholder="Phone number"></div><div><label>Email</label><input name="email" type="email" placeholder="Email address"></div>
+ <div class="full"><label>Property address *</label><input name="address" required placeholder="Street, city, ZIP"></div>
+ <div><label>Service</label><select name="service"><option>Lawn maintenance</option><option>Mowing</option><option>Edging & trimming</option><option>Hedge trimming</option><option>Other</option></select></div>
+ <div><label>Frequency</label><select name="frequency"><option>Weekly</option><option>Biweekly</option><option>One-time</option><option>As needed</option></select></div>
+ <div><label>Price per visit ($)</label><input name="price" type="number" min="0" step=".01" placeholder="0.00"></div>
+ <div><label>Status</label><select name="status"><option>Active</option><option>Lead</option><option>Inactive</option></select></div>
+ <div class="full"><label>Notes</label><textarea name="notes" placeholder="Gate code, yard details, preferences..."></textarea></div></div>`;
+ if(type==='job')f=`<div class="formgrid">
+ <div class="full"><label>Customer *</label><select name="customerId" required>${customerOptions||'<option value="">Add a customer first</option>'}</select></div>
+ <div><label>Service *</label><input name="service" required value="Lawn maintenance"></div><div><label>Date *</label><input name="date" type="date" required value="${dateToday()}"></div>
+ <div><label>Price ($)</label><input name="price" type="number" min="0" step=".01" placeholder="0.00"></div><div><label>Frequency</label><select name="frequency"><option>One-time</option><option>Weekly</option><option>Biweekly</option></select></div>
+ <div class="full"><label>Notes</label><textarea name="notes"></textarea></div></div>`;
+ if(type==='invoice')f=`<div class="formgrid">
+ <div class="full"><label>Customer *</label><select name="customerId" required>${customerOptions||'<option value="">Add a customer first</option>'}</select></div>
+ <div><label>Description *</label><input name="description" required placeholder="Lawn maintenance"></div><div><label>Amount ($) *</label><input name="amount" type="number" min="0" step=".01" required></div>
+ <div><label>Invoice date</label><input name="date" type="date" value="${dateToday()}"></div><div><label>Due date</label><input name="due" type="date"></div>
+ <div><label>Status</label><select name="status"><option>Unpaid</option><option>Paid</option></select></div><div><label>Payment date (if paid)</label><input name="paidDate" type="date"></div></div>`;
+ if(type==='expense')f=`<div class="formgrid">
+ <div class="full"><label>Description *</label><input name="description" required placeholder="Fuel, mower maintenance, supplies..."></div>
+ <div><label>Category</label><select name="category"><option>Fuel</option><option>Equipment</option><option>Repairs & maintenance</option><option>Supplies</option><option>Insurance</option><option>Marketing</option><option>Other</option></select></div>
+ <div><label>Amount ($) *</label><input name="amount" type="number" min="0" step=".01" required></div>
+ <div><label>Date</label><input name="date" type="date" value="${dateToday()}"></div><div><label>Vendor</label><input name="vendor" placeholder="Where purchased"></div>
+ <div class="full"><label>Notes</label><textarea name="notes"></textarea></div></div>`;
+ document.getElementById('formFields').innerHTML=f;document.getElementById('dataForm').dataset.type=type;document.getElementById('modal').classList.remove('hidden');
+}
+function closeForm(){document.getElementById('modal').classList.add('hidden')}
+function saveForm(e){e.preventDefault();let type=e.target.dataset.type,d=Object.fromEntries(new FormData(e.target).entries());d.id=id();
+ if(type==='customer')db.customers.push(d);
+ if(type==='job'){let c=db.customers.find(x=>x.id===d.customerId);d.customerName=c?.name||'Unknown';d.address=c?.address||'';d.status='Scheduled';db.jobs.push(d)}
+ if(type==='invoice'){let c=db.customers.find(x=>x.id===d.customerId);d.customerName=c?.name||'Unknown';if(d.status==='Paid'&&!d.paidDate)d.paidDate=d.date;db.invoices.push(d)}
+ if(type==='expense')db.expenses.push(d);
+ closeForm();e.target.reset();persist();
+}
+function renderCustomers(){let q=(document.getElementById('customerSearch')?.value||'').toLowerCase();let arr=db.customers.filter(c=>(c.name+' '+c.phone+' '+c.address).toLowerCase().includes(q));document.getElementById('customerList').innerHTML=arr.length?arr.map(c=>`<div class="card"><div class="row"><div><h3>${esc(c.name)}</h3><p>${esc(c.address)}</p><p>${esc(c.phone||'No phone')} · ${esc(c.frequency||'')}</p></div><span class="pill">${esc(c.status||'Active')}</span></div><div class="row" style="margin-top:10px"><span class="muted">${esc(c.service||'')}</span><b>${cash(c.price)} / visit</b></div>${c.notes?`<p>${esc(c.notes)}</p>`:''}<div style="text-align:right;margin-top:8px"><button class="danger" onclick="deleteRecord('customers','${c.id}')">Delete</button></div></div>`).join(''):'<div class="empty">No customers yet. Add your first customer to get started.</div>'}
+function renderJobs(){let arr=[...db.jobs].sort((a,b)=>(a.date||'').localeCompare(b.date||''));document.getElementById('jobList').innerHTML=arr.length?arr.map(j=>`<div class="card"><div class="row"><div><h3>${esc(j.customerName)}</h3><p>${fmt(j.date)} · ${esc(j.service)}</p><p>${esc(j.address||'')}</p></div><span class="pill ${j.status==='Completed'?'':'warn'}">${esc(j.status)}</span></div><div class="row" style="margin-top:9px"><b>${cash(j.price)}</b>${j.status!=='Completed'?`<button class="secondary" onclick="completeJob('${j.id}')">Mark complete</button>`:`<button class="danger" onclick="deleteRecord('jobs','${j.id}')">Delete</button>`}</div></div>`).join(''):'<div class="empty">No jobs scheduled yet.</div>'}
+function renderInvoices(){document.getElementById('invoiceList').innerHTML=db.invoices.length?[...db.invoices].reverse().map(i=>`<div class="card"><div class="row"><div><h3>${esc(i.customerName)}</h3><p>${esc(i.description)} · ${fmt(i.date)}</p><p class="muted">Due ${fmt(i.due)}</p></div><b>${cash(i.amount)}</b></div><div class="row" style="margin-top:8px"><span class="pill ${i.status==='Paid'?'':'warn'}">${esc(i.status)}</span>${i.status!=='Paid'?`<button class="secondary" onclick="markPaid('${i.id}')">Mark paid</button>`:`<span class="muted">Paid ${fmt(i.paidDate)}</span>`}</div></div>`).join(''):'<div class="empty">No invoices yet.</div>'}
+function renderExpenses(){document.getElementById('expenseList').innerHTML=db.expenses.length?[...db.expenses].reverse().map(x=>`<div class="card row"><div><h3>${esc(x.description)}</h3><p>${esc(x.category)} · ${fmt(x.date)} ${x.vendor?'· '+esc(x.vendor):''}</p></div><b>${cash(x.amount)}</b></div>`).join(''):'<div class="empty">No expenses recorded yet.</div>'}
+function completeJob(jid){let j=db.jobs.find(x=>x.id===jid);if(!j)return;j.status='Completed';persist()}
+function markPaid(iid){let i=db.invoices.find(x=>x.id===iid);if(!i)return;i.status='Paid';i.paidDate=dateToday();persist()}
+function deleteRecord(type,rid){if(!confirm('Delete this record?'))return;db[type]=db[type].filter(x=>x.id!==rid);persist()}
+function renderDashboard(){
+ let m=db.invoices.filter(i=>i.status==='Paid'&&monthMatch(i.paidDate||i.date)).reduce((s,i)=>s+Number(i.amount||0),0);
+ let unpaid=db.invoices.filter(i=>i.status!=='Paid').reduce((s,i)=>s+Number(i.amount||0),0);
+ let exp=db.expenses.filter(x=>monthMatch(x.date)).reduce((s,x)=>s+Number(x.amount||0),0);
+ let jobs=db.jobs.filter(j=>j.status!=='Completed'&&j.date>=dateToday()).sort((a,b)=>a.date.localeCompare(b.date));
+ document.getElementById('statCustomers').textContent=db.customers.filter(c=>c.status!=='Inactive').length;
+ document.getElementById('statJobs').textContent=db.jobs.filter(j=>j.status!=='Completed').length;
+ document.getElementById('statRevenue').textContent=cash(m);document.getElementById('statUnpaid').textContent=cash(unpaid);
+ document.getElementById('dashIncome').textContent=cash(m);document.getElementById('dashExpenses').textContent=cash(exp);document.getElementById('dashProfit').textContent=cash(m-exp);
+ document.getElementById('dashJobs').innerHTML=jobs.length?jobs.slice(0,4).map(j=>`<div class="card row"><div><h3>${esc(j.customerName)}</h3><p>${fmt(j.date)} · ${esc(j.service)}</p></div><b>${cash(j.price)}</b></div>`).join(''):'<div class="empty">Nothing scheduled. Add your first job when you book a customer.</div>';
+}
+function renderAll(){renderDashboard();renderCustomers();renderJobs();renderInvoices();renderExpenses();document.getElementById('dataSummary').textContent=`${db.customers.length} customers · ${db.jobs.length} jobs · ${db.invoices.length} invoices · ${db.expenses.length} expenses`}
+function exportBackup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='southern-paradise-backup-'+dateToday()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importBackup(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.customers||!x.jobs||!x.invoices||!x.expenses)throw Error();if(confirm('Restore this backup? It will replace the records currently on this device.')){db=x;persist();alert('Backup restored.')}}catch(err){alert('That backup file could not be read.')}};r.readAsText(file)}
+function clearAll(){if(confirm('Permanently erase all Southern Paradise business data stored in this browser? Export a backup first if you need one.')){db=blank();persist()}}
+document.getElementById('todayText').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+renderAll();
+</script>
+</body></html>
